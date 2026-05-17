@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "tailwindcss";
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+.btn-smooth {
+  transition: all 0.3s ease;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-2xl outline-1 -outline-offset-1 outline-white/20 rounded-[45px];
+  }
+  .glass-btn {
+    @apply bg-white/10 backdrop-blur-2xl rounded-full outline-1 -outline-offset-1 outline-white/20 cursor-pointer transition-all hover:bg-white/20 active:bg-white/40;
+  }
+  .section-container {
+    @apply scroll-mt-30 pt-30 min-[1400px]:px-60 @min-[1900px]:px-90 @max-[1400px]:px-30 @max-[1000px]:px-5 select-none flex flex-col justify-center items-start gap-13;
+  }
+  .page-container {
+    @apply min-[1400px]:px-60 @min-[1900px]:px-90 @max-[1400px]:px-30 @max-[1000px]:px-5 select-none;
+  }
+}
+
+.fade-entry {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+  transition-delay: var(--stagger-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.fade-entry.visible {
+  transition-delay: 0ms;
+  opacity: 1;
+  transform: translateY(0);
+}
+@starting-style {
+  .fade-entry.visible {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-entry {
+    transition: none !important;
+    animation: none !important;
+  }
+}
